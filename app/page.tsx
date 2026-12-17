@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const weddingDate = new Date("2027-01-03T00:00:00+05:30");  
+const weddingDate = new Date("2027-01-03T00:00:00+05:30");
 const venue = "Taj Rayed Mahal, Ammapet, Thanjavur - 614401";
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venue);
 
