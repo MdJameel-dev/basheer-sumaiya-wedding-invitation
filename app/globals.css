@@ -36,17 +36,6 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,5
 .venue-card p{font-size:13px;line-height:1.9;color:#927f82;margin:0 0 25px}
 .outline-button{display:inline-block;padding:13px 20px;border:1px solid #c99ca4;color:#986f7b;text-decoration:none;font-size:9px;letter-spacing:2px;transition:.2s}
 .outline-button:hover{background:#986f7b;color:white}.venue-note{font-family:'Cormorant Garamond',serif;font-style:italic;color:#9c8589;font-size:19px;margin-top:27px}
-.rsvp-section{text-align:center;padding:85px 20px 95px}
-.rsvp-form{max-width:480px;margin:38px auto 0;text-align:left;display:flex;flex-direction:column;gap:19px}
-.rsvp-form>label{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.7px;color:#806d72}
-input:not([type=radio]),select,textarea{width:100%;border:1px solid #e7d7d5;background:#fffdfb;padding:13px 14px;color:#66535a;font:300 13px 'DM Sans',sans-serif;border-radius:0;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#bd8995}textarea{resize:vertical}
-.optional{color:#b39da0;font-size:10px}
-fieldset{border:0;padding:0;margin:0;display:flex;gap:20px;flex-wrap:wrap}legend{font-size:11px;letter-spacing:.7px;margin-bottom:12px;color:#806d72}
-.radio-option{font-size:12px;color:#806d72;display:flex;align-items:center;gap:7px}.radio-option input{accent-color:#a77984}
-.rsvp-form button{background:#a77984;color:#fff;border:0;padding:16px;letter-spacing:2px;font-size:10px;cursor:pointer;transition:.2s}
-.rsvp-form button:hover{background:#895f6c}.rsvp-form button:disabled{opacity:.6;cursor:wait}
-.form-status{text-align:center;color:#8a6973;font-size:12px;line-height:1.6}
 footer{text-align:center;padding:65px 20px 55px;background:#f7ecea}
 .footer-flower{margin-bottom:15px}.footer-line{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0 0 5px}
 .footer-names{font-family:'Cormorant Garamond',serif;color:#986f7b;font-size:27px;margin:0}
@@ -55,4 +44,3 @@ footer{text-align:center;padding:65px 20px 55px;background:#f7ecea}
 .petal{position:absolute;color:#d8aeb3;opacity:.55;pointer-events:none;z-index:2;animation:drift 13s ease-in-out infinite}
 .petal-one{top:16%;left:8%;font-size:22px}.petal-two{top:37%;right:9%;font-size:16px;animation-delay:-4s}.petal-three{top:68%;left:6%;font-size:17px;animation-delay:-8s}.petal-four{top:82%;right:7%;font-size:22px;animation-delay:-2s}
 @keyframes drift{0%,100%{transform:translate3d(0,-10px,0) rotate(0)}50%{transform:translate3d(18px,28px,0) rotate(35deg)}}
-@media(max-width:600px){.hero{min-height:680px;padding-top:60px}.names h1{font-size:53px}.date-card{gap:28px}.message-section{padding:70px 22px}.countdown-section{padding:48px 10px}.time-unit strong{font-size:36px}.time-unit{min-width:42px}.rsvp-section{padding:70px 20px}}

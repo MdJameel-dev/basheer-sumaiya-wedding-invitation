@@ -20,40 +20,12 @@ function getCountdown(): Countdown {
 
 export default function Home() {
   const [countdown, setCountdown] = useState<Countdown>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [attendance, setAttendance] = useState("yes");
-  const [guests, setGuests] = useState("1");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("");
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     setCountdown(getCountdown());
     const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
     return () => window.clearInterval(timer);
   }, []);
-
-  async function submitRsvp(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitting(true);
-    setStatus("");
-    try {
-      const response = await fetch("/api/rsvp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, attendance, guests: attendance === "yes" ? Number(guests) : 0, message })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Unable to submit your RSVP.");
-      setStatus("Thank you! Your response has been received.");
-      setName(""); setPhone(""); setMessage(""); setGuests("1"); setAttendance("yes");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   return (
     <main>
@@ -106,25 +78,6 @@ export default function Home() {
           <a className="outline-button" href={mapUrl} target="_blank" rel="noreferrer">VIEW ON GOOGLE MAPS ↗</a>
         </div>
         <p className="venue-note">We look forward to celebrating this special day with you.</p>
-      </section>
-
-      <section className="rsvp-section" id="rsvp">
-        <p className="eyebrow">KINDLY REPLY</p>
-        <h2>Will you join us?</h2>
-        <p className="body-copy">Your presence would mean the world to us. Please let us know if you can make it.</p>
-        <form className="rsvp-form" onSubmit={submitRsvp}>
-          <label>Your name<input required value={name} onChange={e => setName(e.target.value)} placeholder="Enter your name" maxLength={100} /></label>
-          <label>Phone number <span className="optional">(optional)</span><input value={phone} onChange={e => setPhone(e.target.value)} placeholder="For any event updates" maxLength={30} /></label>
-          <fieldset>
-            <legend>Will you be attending?</legend>
-            <label className="radio-option"><input type="radio" name="attendance" value="yes" checked={attendance === "yes"} onChange={() => setAttendance("yes")} /> Joyfully accept</label>
-            <label className="radio-option"><input type="radio" name="attendance" value="no" checked={attendance === "no"} onChange={() => setAttendance("no")} /> Regretfully decline</label>
-          </fieldset>
-          {attendance === "yes" && <label>Number of guests<select value={guests} onChange={e => setGuests(e.target.value)}>{[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}</select></label>}
-          <label>A message for the couple <span className="optional">(optional)</span><textarea value={message} onChange={e => setMessage(e.target.value)} placeholder="Share your wishes..." rows={3} maxLength={500} /></label>
-          <button type="submit" disabled={submitting}>{submitting ? "SENDING..." : "SEND RSVP"}</button>
-          {status && <p className="form-status" role="status">{status}</p>}
-        </form>
       </section>
 
       <footer>
